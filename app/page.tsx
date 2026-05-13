@@ -1,185 +1,344 @@
-import Image from "next/image";
+"use client"
+
+import { useEffect, useState } from "react"
+import Image from "next/image"
+
+const clientes = [
+  "Pedro",
+  "Lucas",
+  "João",
+  "Mateus",
+  "Gabriel",
+  "Felipe",
+  "Rafael",
+  "Vinicius",
+]
+
+const games = [
+  {
+    title: "BLOX FRUITS",
+    image: "/games/bloxfruits.jpg",
+    link: "/ofertas",
+  },
+  {
+    title: "SAILOR PIECE",
+    image: "/games/sailorpiece.jpg",
+    link: "/ofertas",
+  },
+  {
+    title: "ROUBE UM BRAINROT",
+    image: "/games/brainrot.jpg",
+    link: "/ofertas",
+  },
+  {
+    title: "ADOPT ME",
+    image: "/games/adoptme.jpg",
+    link: "/ofertas",
+  },
+  {
+    title: "ESCAPE TSUNAMI",
+    image: "/games/tsunami.jpg",
+    link: "/ofertas",
+  },
+  {
+    title: "99 NOITES NA FLORESTA",
+    image: "/games/floresta.jpg",
+    link: "/ofertas",
+  },
+  {
+    title: "THE FORGE",
+    image: "/games/forge.jpg",
+    link: "/ofertas",
+  },
+]
 
 export default function Home() {
-  const produtos = [
-    {
-      nome: "Contas Premium",
-      descricao: "Contas fortes e raras prontas para jogar.",
-    },
-    {
-      nome: "Robux",
-      descricao: "Entrega rápida e segura.",
-    },
-    {
-      nome: "Frutas Blox Fruits",
-      descricao: "Frutas raras e lendárias.",
-    },
-    {
-      nome: "Serviços",
-      descricao: "Farm, level up e muito mais.",
-    },
-  ];
+  const [clienteAtual, setClienteAtual] = useState("")
+  const [mostrar, setMostrar] = useState(false)
+
+  useEffect(() => {
+    const intervalo = setInterval(() => {
+      const random =
+        clientes[Math.floor(Math.random() * clientes.length)]
+
+      setClienteAtual(random)
+      setMostrar(true)
+
+      setTimeout(() => {
+        setMostrar(false)
+      }, 4000)
+    }, 12000)
+
+    return () => clearInterval(intervalo)
+  }, [])
 
   return (
-    <main className="min-h-screen bg-black text-white font-sans">
-      {/* HEADER */}
-      <header className="flex flex-col md:flex-row items-center justify-between px-8 py-6 border-b border-zinc-800 gap-6">
-        <div className="flex items-center gap-4">
-          <Image
-            src="/logo.png"
-            alt="Basta Store"
-            width={120}
-            height={120}
-            className="rounded-full border-4 border-red-600 shadow-2xl"
-          />
+    <main className="min-h-screen bg-black text-white">
 
-          <div>
-            <h1 className="text-4xl font-extrabold text-red-500">
-              BASTA STORE
-            </h1>
+      {/* NOTIFICAÇÃO */}
+      {mostrar && (
+        <div className="fixed bottom-5 left-5 bg-zinc-900 border border-green-500 px-5 py-4 rounded-2xl shadow-2xl z-50">
 
-            <p className="text-zinc-400 text-sm">
-              Sua loja gamer completa
-            </p>
-          </div>
+          <p className="text-green-400 font-bold">
+            ✅ Compra realizada
+          </p>
+
+          <p className="text-zinc-300 text-sm">
+            {clienteAtual} acabou de comprar uma conta Blox Fruits
+          </p>
+
+        </div>
+      )}
+
+      {/* BANNER */}
+      <div className="bg-yellow-400 text-black py-2 overflow-hidden whitespace-nowrap text-sm md:text-xl font-black">
+
+        <div className="animate-[marquee_35s_linear_infinite] inline-block">
+          🔥 PROMOÇÃO • CONTAS RARAS • ENTREGA RÁPIDA • PAGAMENTO VIA PIX • SUPORTE 24H • BLOX EMPIRE 🔥
         </div>
 
-        <nav className="flex gap-6 text-sm font-semibold">
-          <a href="#inicio" className="hover:text-red-500 transition">
-            Início
-          </a>
-
-          <a href="#produtos" className="hover:text-red-500 transition">
-            Produtos
-          </a>
-
-          <a href="#sobre" className="hover:text-red-500 transition">
-            Sobre
-          </a>
-
-          <a href="#contato" className="hover:text-red-500 transition">
-            Contato
-          </a>
-        </nav>
-      </header>
+      </div>
 
       {/* HERO */}
-      <section
-        id="inicio"
-        className="text-center py-28 px-6 bg-gradient-to-b from-red-950 via-black to-black"
-      >
-        <h2 className="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
-          DOMINE O <span className="text-red-500">JOGO</span>
-        </h2>
+      <section className="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
 
-        <p className="text-zinc-300 text-lg max-w-3xl mx-auto leading-relaxed">
-          Contas, robux, frutas, serviços e tudo que você precisar
-          para evoluir nos jogos.
-        </p>
+        <div>
 
-        <div className="mt-10 flex justify-center gap-4 flex-wrap">
-          <a
-            href="https://discord.com"
-            className="bg-red-600 hover:bg-red-700 transition px-8 py-4 rounded-2xl font-bold shadow-xl"
-          >
-            Entrar no Discord
-          </a>
+          <span className="border border-purple-500 text-purple-300 px-4 py-2 rounded-full text-sm">
+            Entrega automática • segura • rápida
+          </span>
 
-          <a
-            href="https://instagram.com"
-            className="border border-red-500 hover:bg-red-500/10 transition px-8 py-4 rounded-2xl font-bold"
-          >
-            Instagram
-          </a>
-        </div>
-      </section>
+          <h1 className="text-4xl md:text-7xl font-black leading-none mt-6">
+            AS MELHORES
+            <br />
+            CONTAS DE
+            <br />
+            <span className="text-yellow-400">
+              BLOX FRUITS
+            </span>
+          </h1>
 
-      {/* PRODUTOS */}
-      <section
-        id="produtos"
-        className="max-w-7xl mx-auto px-8 py-24"
-      >
-        <h3 className="text-5xl font-extrabold text-center mb-16">
-          Produtos & Serviços
-        </h3>
+          <p className="text-zinc-400 text-base md:text-lg mt-6">
+            Contas raras, frutas permanentes,
+            gamepasses e kits completos.
+          </p>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {produtos.map((produto, index) => (
-            <div
-              key={index}
-              className="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 hover:border-red-500 transition shadow-2xl"
-            >
-              <div className="w-14 h-14 rounded-2xl bg-red-600 mb-6"></div>
+          {/* CONTADORES */}
+          <div className="flex gap-6 mt-8 flex-wrap">
 
-              <h4 className="text-2xl font-bold mb-4 text-red-500">
-                {produto.nome}
-              </h4>
+            <div className="bg-zinc-900 border border-yellow-500 px-6 py-4 rounded-2xl">
+              <p className="text-4xl font-black text-yellow-400">
+                127+
+              </p>
 
-              <p className="text-zinc-400 leading-relaxed">
-                {produto.descricao}
+              <p className="text-zinc-400">
+                Contas Vendidas
               </p>
             </div>
+
+            <div className="bg-zinc-900 border border-green-500 px-6 py-4 rounded-2xl">
+              <p className="text-4xl font-black text-green-400">
+                100%
+              </p>
+
+              <p className="text-zinc-400">
+                Clientes Satisfeitos
+              </p>
+            </div>
+
+          </div>
+
+          {/* BOTÕES */}
+          <div className="flex gap-4 mt-8 flex-wrap">
+
+            <a
+              href="/ofertas"
+              className="bg-yellow-400 text-black font-bold px-5 py-3 md:px-8 md:py-4 rounded-2xl hover:scale-105 transition"
+            >
+              COMPRAR AGORA
+            </a>
+
+            <a
+              href="#catalogo"
+              className="border border-purple-500 px-5 py-3 md:px-8 md:py-4 rounded-2xl hover:bg-purple-500/20 transition"
+            >
+              VER CATÁLOGO
+            </a>
+
+          </div>
+
+        </div>
+
+        {/* HERO IMAGE */}
+        <div className="relative h-[350px] md:h-[450px] rounded-3xl overflow-hidden border border-yellow-500">
+
+          <Image
+            src="/hero.jpg"
+            alt="Hero"
+            fill
+            className="object-cover"
+          />
+
+        </div>
+
+      </section>
+
+      {/* AVALIAÇÕES */}
+      <section className="max-w-7xl mx-auto px-6 py-20">
+
+        <h2 className="text-4xl font-black text-yellow-400 mb-10 text-center">
+          ⭐ Avaliações dos Clientes
+        </h2>
+
+        <div className="grid md:grid-cols-3 gap-6">
+
+          <div className="bg-zinc-900 border border-yellow-500 p-6 rounded-3xl">
+            <p className="text-yellow-400 text-2xl">
+              ⭐⭐⭐⭐⭐
+            </p>
+
+            <p className="text-zinc-300 mt-4">
+              “Entrega muito rápida, conta veio certinha!”
+            </p>
+
+            <p className="text-zinc-500 mt-4">
+              — Pedro
+            </p>
+          </div>
+
+          <div className="bg-zinc-900 border border-green-500 p-6 rounded-3xl">
+            <p className="text-green-400 text-2xl">
+              ⭐⭐⭐⭐⭐
+            </p>
+
+            <p className="text-zinc-300 mt-4">
+              “Peguei kit completo e chegou em minutos.”
+            </p>
+
+            <p className="text-zinc-500 mt-4">
+              — Rafael
+            </p>
+          </div>
+
+          <div className="bg-zinc-900 border border-purple-500 p-6 rounded-3xl">
+            <p className="text-purple-400 text-2xl">
+              ⭐⭐⭐⭐⭐
+            </p>
+
+            <p className="text-zinc-300 mt-4">
+              “Melhor loja de contas que já comprei.”
+            </p>
+
+            <p className="text-zinc-500 mt-4">
+              — Lucas
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* CATÁLOGO */}
+      <section
+        id="catalogo"
+        className="max-w-7xl mx-auto px-6 pb-20"
+      >
+
+        <h2 className="text-4xl md:text-5xl font-black mb-10">
+          ESCOLHA SEU JOGO
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+          {games.map((game, index) => (
+
+            <div
+              key={index}
+              className="relative h-[260px] rounded-3xl overflow-hidden group border border-zinc-800"
+            >
+
+              <Image
+                src={game.image}
+                alt={game.title}
+                fill
+                className="object-cover group-hover:scale-110 transition duration-500"
+              />
+
+              <div className="absolute inset-0 bg-black/60 flex flex-col justify-end p-6">
+
+                <h3 className="text-3xl font-black">
+                  {game.title}
+                </h3>
+
+                
+
+                <a
+                  href={game.link}
+                  className="bg-yellow-400 text-black font-bold px-6 py-3 rounded-2xl mt-4 text-center hover:scale-105 transition"
+                >
+                  COMPRAR AGORA
+                </a>
+
+              </div>
+
+            </div>
+
           ))}
+
         </div>
+
       </section>
 
-      {/* SOBRE */}
-      <section
-        id="sobre"
-        className="bg-zinc-950 py-24 px-8 text-center"
-      >
-        <h3 className="text-5xl font-extrabold mb-8">
-          Sobre a Basta Store
-        </h3>
+      {/* TERMOS */}
+      <section className="max-w-5xl mx-auto px-6 py-20">
 
-        <p className="max-w-4xl mx-auto text-zinc-400 text-lg leading-relaxed">
-          A Basta Store foi criada para oferecer produtos gamers com
-          qualidade, rapidez e confiança. Trabalhamos com contas,
-          robux, frutas, serviços e muito mais.
-        </p>
-      </section>
+        <h2 className="text-4xl font-black text-yellow-400 mb-8 text-center">
+          🔒 Termos e Garantia
+        </h2>
 
-      {/* CONTATO */}
-      <section
-        id="contato"
-        className="py-24 px-8 text-center"
-      >
-        <h3 className="text-5xl font-extrabold mb-8">
-          Contato
-        </h3>
+        <div className="bg-zinc-900 border border-yellow-500 rounded-3xl p-8 space-y-4">
 
-        <p className="text-zinc-400 mb-10 text-lg">
-          Entre em contato pelas redes abaixo.
-        </p>
+          <p>
+            ✅ Entrega rápida após confirmação do pagamento.
+          </p>
 
-        <div className="flex justify-center gap-4 flex-wrap">
-          <a
-            href="https://discord.com"
-            className="bg-zinc-900 hover:bg-zinc-800 transition px-8 py-4 rounded-2xl border border-zinc-700 font-semibold"
-          >
-            Discord
-          </a>
+          <p>
+            ✅ Suporte disponível via WhatsApp.
+          </p>
 
-          <a
-            href="https://instagram.com"
-            className="bg-zinc-900 hover:bg-zinc-800 transition px-8 py-4 rounded-2xl border border-zinc-700 font-semibold"
-          >
-            Instagram
-          </a>
+          <p>
+            ✅ Contas verificadas antes da entrega.
+          </p>
 
-          <a
-            href="https://wa.me/5500000000000"
-            className="bg-zinc-900 hover:bg-zinc-800 transition px-8 py-4 rounded-2xl border border-zinc-700 font-semibold"
-          >
-            WhatsApp
-          </a>
+          <p>
+            ✅ Garantia contra dados incorretos.
+          </p>
+
         </div>
-      </section>
 
-      {/* FOOTER */}
-      <footer className="border-t border-zinc-800 py-8 text-center text-zinc-500 text-sm">
-        © 2026 Basta Store — Todos os direitos reservados.
-      </footer>
+      </section>
+{/* REDES SOCIAIS */}
+<div className="fixed right-6 bottom-6 flex flex-col gap-4 z-50">
+
+  <a
+    href="https://discord.gg/bwqSUp6qx"
+    target="_blank"
+    className="bg-indigo-500 px-5 py-3 rounded-2xl font-bold hover:scale-110 transition"
+  >
+    Discord
+  </a>
+
+  <a
+    href="https://instagram.com/bloxempire25"
+    target="_blank"
+    className="bg-gradient-to-r from-pink-500 to-orange-500 px-5 py-3 rounded-2xl font-bold hover:scale-110 transition"
+  >
+    Instagram
+  </a>
+
+</div>
+
+
     </main>
-  );
+  )
 }
